@@ -57,7 +57,8 @@ function update() {
   const usable = draft.skills.length > 0 && !missing;
   $('hint').textContent = draft.mode !== 'off' && !usable ? 'Choose at least one installed skill.' : hints[draft.mode];
   $('hint').classList.toggle('error', draft.mode !== 'off' && !usable);
-  $('scope').disabled = busy || state.scope === 'global' || changed;
+  $('scope').disabled = busy || state.scope === 'global' || changed || $('editor').hidden;
+  $('toggle').disabled = busy;
   $('preview').disabled = busy || !usable || !$('prompt').value.trim();
   $('save').disabled = busy || !changed || (!usable && draft.mode !== 'off');
   $('reset').disabled = busy || (saved().inherited && !changed);
@@ -137,6 +138,15 @@ function saveSettings(reset) {
 }
 
 $('scope').onchange = render;
+$('toggle').onclick = () => {
+  const hidden = !$('editor').hidden;
+  $('editor').hidden = hidden;
+  const title = hidden ? 'Show settings' : 'Hide settings';
+  $('toggle').title = title;
+  $('toggle').setAttribute('aria-label', title);
+  $('toggle').setAttribute('aria-expanded', String(!hidden));
+  update();
+};
 $('mode').onchange = e => { draft.mode = e.target.value; status(''); update(); };
 $('save').onclick = () => saveSettings(false);
 $('reset').onclick = () => saveSettings(true);
@@ -192,7 +202,7 @@ function hostChanged({ theme, displayMode } = {}) {
   if (!displayMode) return;
   // The host owns the side tab and its close/reopen controls. Avoid a second form in chat.
   $('panel').hidden = displayMode === 'inline';
-  notify('ui/notifications/size-changed', $('panel').hidden ? { height: 1 } : { width: 520, height: 560 });
+  notify('ui/notifications/size-changed', $('panel').hidden ? { height: 1 } : { width: 400, height: 660 });
 }
 if (parent !== window) {
   window.addEventListener('message', event => {
@@ -207,7 +217,7 @@ if (parent !== window) {
     } else if (!msg.method) pending.get(msg.id)?.(msg);
   });
   rpc('ui/initialize', {
-    appInfo: { name: 'prompt-rewriter', version: '0.2.0' },
+    appInfo: { name: 'prompt-rewriter', version: '0.2.1' },
     appCapabilities: {}, protocolVersion: '2026-01-26',
   }).then(host => {
     notify('ui/notifications/initialized', {});

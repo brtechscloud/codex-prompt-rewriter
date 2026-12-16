@@ -1,6 +1,6 @@
 # Prompt Rewriter for Codex
 
-Turn a rough message into a clearer request before Codex starts work. Choose one or more prompting skills in a **520 × 560** settings panel inside Codex Desktop. Import your own prompting skills from GitHub without registering them as global Codex skills.
+Turn a rough message into a clearer request before Codex starts work. Choose one or more prompting skills in a **400 × 660** side panel inside Codex Desktop. Use the chevron beside the scope selector to show or hide the controls. Import your own prompting skills from GitHub without registering them as global Codex skills.
 
 > **Example input**
 >

@@ -15,7 +15,7 @@ test('panel initializes in the chat scope and saves only fields declared by the 
   const scope = 'c'.repeat(64);
   const initial = await callTool('open_prompt_rewriter', { scope });
   const element = () => ({
-    classList: { toggle() {} }, children: [], value: '',
+    classList: { toggle() {} }, children: [], value: '', setAttribute(name, value) { this[name] = value; },
     append(...nodes) { this.children.push(...nodes); },
     replaceChildren() { this.children = []; },
     addEventListener(event, fn) { this[event] = fn; },
@@ -38,7 +38,7 @@ test('panel initializes in the chat scope and saves only fields declared by the 
   assert.equal(sent[0].method, 'ui/initialize');
   await receive({ id: sent[0].id, result: {} });
   assert.equal(sent[1].method, 'ui/notifications/initialized');
-  assert.deepEqual(sent[2].params, { width: 520, height: 560 });
+  assert.deepEqual(sent[2].params, { width: 400, height: 660 });
   const display = displayMode => receive({ method: 'ui/notifications/host-context-changed', params: { displayMode } });
   await display('inline');
   assert.equal(get('panel').hidden, true);
@@ -47,6 +47,11 @@ test('panel initializes in the chat scope and saves only fields declared by the 
   await receive({ method: 'ui/notifications/tool-result', params: { structuredContent: initial } });
   assert.equal(get('scope').value, 'chat');
   assert.equal(get('save').disabled, true);
+  get('toggle').onclick();
+  assert.equal(get('editor').hidden, true);
+  assert.equal(get('toggle')['aria-label'], 'Show settings');
+  get('toggle').onclick();
+  assert.equal(get('editor').hidden, false);
   get('mode').onchange({ target: { value: 'auto' } });
   const extra = get('skills').children.map(row => row.children[0]).find(box => !box.checked);
   extra.checked = true;

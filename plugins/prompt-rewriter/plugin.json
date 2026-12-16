@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prompt-rewriter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Rewrite rough requests before Codex responds using selectable prompting skills.",
   "repository": "https://github.com/brtechscloud/codex-prompt-rewriter",
   "author": { "name": "brtechscloud" },

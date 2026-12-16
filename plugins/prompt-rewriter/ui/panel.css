@@ -24,10 +24,13 @@
 ::selection { color: var(--bg); background: var(--brand) }
 [hidden] { display: none !important }
 body, h1, h2, p, fieldset, legend { margin: 0; padding: 0; border: 0 }
-main { width: 520px; height: 560px; overflow: auto; margin: 0 auto; padding: 20px; background: var(--bg) }
+body { background: var(--bg); min-height: 100vh }
+main { width: 400px; height: 660px; overflow: auto; padding: 16px; background: var(--bg) }
 header, footer, .row, .heading, summary, .skill, button { display: flex; align-items: center; gap: 10px }
 header, footer, .heading, .row { justify-content: space-between }
-header { margin-bottom: 20px }
+header { margin-bottom: 20px; gap: 8px }
+#toggle { width: 32px; min-height: 32px; padding: 0; border: 0 }
+#toggle[aria-expanded=false] svg { transform: rotate(180deg) }
 svg { height: 17px; width: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 .logo { color: var(--brand); width: 25px; height: 25px }
 h1 { margin-right: auto; font-size: 1.32rem; line-height: 1.2; letter-spacing: -.025em; font-weight: 650 }
@@ -71,7 +74,7 @@ summary svg { transition: transform .18s ease-out }
 details[open] summary svg { transform: rotate(90deg) }
 textarea { display: block; width: 100%; resize: vertical; margin: 0 0 8px }
 ::placeholder { color: var(--muted) }
-footer { position: sticky; bottom: -20px; background: var(--bg); padding: 10px 0 16px; border-top: 1px solid var(--line) }
+footer { position: sticky; bottom: -16px; background: var(--bg); padding: 10px 0 16px; border-top: 1px solid var(--line) }
 footer .link { color: var(--muted) }
 #status { color: var(--brand) }
 .error { color: var(--error) !important }
