@@ -128,7 +128,8 @@ async function operation(task, errorTarget = 'status') {
 function saveSettings(reset) {
   operation(async () => {
     const key = scope();
-    const next = await call('save_prompt_settings', { scope: key, ...draft, reset });
+    const { revision, mode, skills } = draft;
+    const next = await call('save_prompt_settings', { scope: key, revision, mode, skills, reset });
     state = key === state.scope ? next : await call('open_prompt_rewriter', { scope: state.scope });
     render();
     status(reset ? 'Settings restored.' : 'Saved. Changes apply to the next message.');
@@ -202,7 +203,7 @@ if (parent !== window) {
     } else if (!msg.method) pending.get(msg.id)?.(msg);
   });
   rpc('ui/initialize', {
-    appInfo: { name: 'prompt-rewriter', version: '0.1.0' },
+    appInfo: { name: 'prompt-rewriter', version: '0.1.1' },
     appCapabilities: {}, protocolVersion: '2026-01-26',
   }).then(host => {
     theme(host.hostContext?.theme);

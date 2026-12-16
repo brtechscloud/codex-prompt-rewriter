@@ -14,7 +14,7 @@ async function respond({ id, method, params = {} }) {
         protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(params.protocolVersion)
           ? params.protocolVersion : '2025-11-25',
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: 'prompt-rewriter', version: '0.1.0' },
+        serverInfo: { name: 'prompt-rewriter', version: '0.1.1' },
       };
       break;
     case 'ping': result = {}; break;

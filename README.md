@@ -2,10 +2,12 @@
 
 Turn a rough message into a clearer request before Codex starts work. Choose one or more prompting skills in a **520 × 560** settings panel inside Codex Desktop. Import your own prompting skills from GitHub without registering them as global Codex skills.
 
-> **Example input**  
+> **Example input**
+>
 > add search to top bar keep logo same pls
 >
-> **Rewrite**  
+> **Rewrite**
+>
 > Add a search field to the top bar. Keep the existing logo unchanged.
 
 ## Install the pilot
