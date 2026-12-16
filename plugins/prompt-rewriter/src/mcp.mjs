@@ -22,7 +22,7 @@ async function respond({ id, method, params = {} }) {
         protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(params.protocolVersion)
           ? params.protocolVersion : '2025-11-25',
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: 'prompt-rewriter', version: '0.2.1' },
+        serverInfo: { name: 'prompt-rewriter', version: '0.3.0' },
       };
       break;
     case 'ping': result = {}; break;
@@ -40,7 +40,7 @@ async function respond({ id, method, params = {} }) {
       try {
         const data = await callTool(params.name, params.arguments);
         const summary = params.name === 'inspect_skill' ? 'Read ' + data.name + ' for review.' :
-          data.text ?? `Prompt Rewriter · ${data.scope === 'global' ? 'Defaults' : 'This chat'} · ${data.current.mode} · ${data.current.skills.join(', ') || 'no skills'}. Use :pr help for text commands.`;
+          `Prompt Rewriter · ${data.scope === 'global' ? 'Defaults' : 'This chat'} · ${data.current.mode} · ${data.current.skills.join(', ') || 'no skills'}. Use :pr help for text commands.`;
         result = { content: [{ type: 'text', text: summary }], structuredContent: data };
       } catch (error) {
         result = { isError: true, content: [{ type: 'text', text: publicError(error) }] };

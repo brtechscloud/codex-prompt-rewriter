@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 // The stdio server may not inherit CODEX_HOME when using a non-default profile.
 const home = resolve(process.env.CODEX_HOME || join(homedir(), '.codex'));
 export const root = resolve(process.env.PLUGIN_DATA || join(home, 'prompt-rewriter'));
-export const modes = ['off', 'auto', 'preview'];
+export const modes = ['off', 'auto'];
 const initial = { mode: 'off', skills: ['prompt-refiner'] };
 const validName = /^[a-z0-9][a-z0-9-]{0,62}$/;
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -47,7 +47,7 @@ export function settings(scope) {
   const inherited = !existsSync(file);
   const value = inherited ? (scope === 'global' ? initial : settings('global'))
     : JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
-  const config = validate(value);
+  const config = validate(value.mode === 'preview' ? { ...value, mode: 'off' } : value);
   return { ...config, inherited, revision: digest(JSON.stringify([scope, inherited, config])) };
 }
 

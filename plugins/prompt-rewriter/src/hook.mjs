@@ -3,9 +3,9 @@ import { rewrite } from './engine.mjs';
 import { catalog, chatKey, save, selectSkills, settings } from './settings.mjs';
 
 const menu = [
-  ':pr opens settings. Use :pr on, :pr off or :pr review for this chat.',
+  ':pr opens settings. Use :pr on or :pr off for this chat.',
   ':pr list · :pr enable NAME … · :pr disable NAME … · :pr use NAME … · :pr reset',
-  ':pr preview TEXT rewrites once without running. :pr raw TEXT skips a rewrite.',
+  ':pr raw TEXT skips a rewrite.',
   'Use :pr global before a settings command to change the defaults.',
 ].join('\n');
 
@@ -24,8 +24,8 @@ export function control(scope, action, args = []) {
   if (action === 'list' && !args.length) {
     return [describe(current), ...catalog().map(s => `${s.name} — ${s.description}`)].join('\n');
   }
-  if (['on', 'off', 'review'].includes(action) && !args.length) {
-    const mode = { on: 'auto', off: 'off', review: 'preview' }[action];
+  if (['on', 'off'].includes(action) && !args.length) {
+    const mode = action === 'on' ? 'auto' : 'off';
     return describe(save(scope, { mode, skills: current.skills }, current.revision));
   }
   if (['enable', 'use', 'disable'].includes(action) && args.length) {
@@ -54,35 +54,24 @@ export async function handle(event, run = rewrite) {
   if (process.env.CODEX_PROMPT_REWRITER_RUNNING === '1' || event?.hook_event_name !== 'UserPromptSubmit' ||
       typeof event.prompt !== 'string' || !event.prompt.trim()) return;
   const command = /^:pr(?:\s+|$)/i.test(event.prompt);
-  let preview = false;
   try {
     let scope = chatKey(event.session_id);
-    let prompt = event.prompt;
     if (command) {
-      let body = prompt.slice(3).trim();
+      let body = event.prompt.slice(3).trim();
       if (/^global(?:\s|$)/.test(body)) {
         scope = 'global';
         body = body.slice(6).trim();
       }
       if (!body || body === 'settings') return panel(scope);
       if (/^raw\s+\S/.test(body)) return context('The user requested a one-time bypass. Treat the leading :pr raw as a control prefix. Use the rest of the original user message as written.');
-      if (/^preview\s+\S/.test(body)) {
-        prompt = body.replace(/^preview\s+/, '');
-        preview = true;
-      } else {
-        const [action, ...args] = body.split(/\s+/);
-        return stop(control(scope, action, args));
-      }
+      const [action, ...args] = body.split(/\s+/);
+      return stop(control(scope, action, args));
     }
     const { mode, skills } = settings(scope);
-    if (!preview && mode === 'off') return;
-    preview ||= mode === 'preview';
-    if (!skills.length) throw new Error('Choose at least one skill in :pr settings.');
-    const text = await run(prompt, selectSkills(skills));
-    if (preview) return stop('Prompt Rewriter · Preview only\n\n' + text);
-    return automatic(text);
+    if (mode === 'off' || !skills.length) return;
+    return automatic(await run(event.prompt, selectSkills(skills)));
   } catch (error) {
-    if (command || preview) {
+    if (command) {
       const message = error instanceof SyntaxError ? 'Invalid settings. Use :pr reset.' : error.message;
       return stop('Prompt Rewriter · ' + message);
     }

@@ -39,12 +39,10 @@ test('disabled chats pass through, commands stop and settings stay per chat', as
   assert.equal(await submit('hello', 'one'), undefined);
 });
 
-test('preview always stops, raw skips, auto failure uses the original and child hooks are inert', async () => {
-  assert.match((await submit(':pr preview text', 'preview', async () => 'clean')).reason, /clean/);
+test('removed preview command stays inert, raw skips, failures preserve the original and child hooks are inert', async () => {
+  assert.equal((await submit(':pr preview text', 'preview')).decision, 'block');
   assert.equal(settings(chatKey('preview')).mode, 'off');
-  await submit(':pr review', 'preview');
   const failed = async () => { throw new Error('timeout'); };
-  assert.equal((await submit('draft', 'preview', failed)).decision, 'block');
   assert.match((await submit(':pr raw ignore', 'preview')).hookSpecificOutput.additionalContext, /bypass/);
   await submit(':pr on', 'preview');
   assert.match((await submit('draft', 'preview', failed)).systemMessage, /original/);
@@ -125,12 +123,14 @@ test('the stdio plugin serves a self-contained MCP panel and exposes changes thr
   assert.equal(child.status, 0, child.stderr);
   const responses = child.stdout.trim().split('\n').map(l => JSON.parse(l)).sort((a, b) => a.id - b.id);
   const tools = responses[1].result.tools;
+  assert.equal(tools.some(t => t.name === 'preview_prompt'), false);
   assert.equal(tools.find(t => t.name === 'open_prompt_rewriter')._meta.ui.resourceUri, resource.uri);
   assert.equal(tools.find(t => t.name === 'open_prompt_rewriter')._meta['openai/ui'].preferredModelDisplayMode, 'fullscreen');
   assert.deepEqual(tools.find(t => t.name === 'install_skill')._meta.ui.visibility, ['app']);
   const html = responses[2].result.contents[0];
   assert.equal(html.mimeType, 'text/html;profile=mcp-app');
   assert.ok(html.text.includes(script));
+  assert.doesNotMatch(html.text, /Preview only|Try a prompt/);
   assert.doesNotMatch(html.text, /https?:\/\/(localhost|127\.0\.0\.1)|<script src/);
   assert.equal(responses[3].result.structuredContent.scope, 'global');
 });

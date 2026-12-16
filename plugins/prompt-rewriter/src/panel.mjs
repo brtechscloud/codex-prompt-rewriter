@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { rewrite } from './engine.mjs';
 import { inspectSkill, installSkill } from './github.mjs';
-import { modes, save, selectSkills, snapshot } from './settings.mjs';
+import { modes, save, snapshot } from './settings.mjs';
 
 export const resource = {
-  uri: 'ui://prompt-rewriter/settings-v2.html',
+  uri: 'ui://prompt-rewriter/settings-v3.html',
   name: 'Prompt Rewriter settings',
   mimeType: 'text/html;profile=mcp-app',
 };
@@ -53,14 +52,6 @@ export const tools = [
     annotations: { ...hints, readOnlyHint: false },
     _meta: appOnly,
   },
-  {
-    name: 'preview_prompt',
-    title: 'Preview prompt rewrite',
-    description: 'Use Codex once to preview an explicit test string, without running the request or changing settings.',
-    inputSchema: schema({ prompt: { type: 'string' }, skills }, ['prompt', 'skills']),
-    annotations: { ...hints, readOnlyHint: true },
-    _meta: appOnly,
-  },
 ];
 
 export async function callTool(name, args = {}) {
@@ -69,11 +60,6 @@ export async function callTool(name, args = {}) {
   if (name === 'install_skill') {
     const installed = await installSkill(args.url, args.digest);
     return { ...snapshot(scope), installed: installed.name };
-  }
-  if (name === 'preview_prompt') {
-    if (typeof args.prompt !== 'string' || !args.prompt.trim() || !Array.isArray(args.skills) ||
-        !args.skills.length || args.skills.length > 32) throw new Error('Enter a prompt and select at least one skill.');
-    return { text: await rewrite(args.prompt, selectSkills(args.skills)) };
   }
   if (name === 'save_prompt_settings') {
     if (!args.scope || typeof args.revision !== 'string') throw new Error('Reload settings before saving.');

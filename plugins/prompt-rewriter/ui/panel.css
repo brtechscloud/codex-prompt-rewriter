@@ -26,7 +26,7 @@
 body, h1, h2, p, fieldset, legend { margin: 0; padding: 0; border: 0 }
 body { background: var(--bg); min-height: 100vh }
 main { width: 400px; height: 660px; overflow: auto; padding: 16px; background: var(--bg) }
-header, footer, .row, .heading, summary, .skill, button { display: flex; align-items: center; gap: 10px }
+header, footer, .row, .heading, .skill, button { display: flex; align-items: center; gap: 10px }
 header, footer, .heading, .row { justify-content: space-between }
 header { margin-bottom: 20px; gap: 8px }
 #toggle { width: 32px; min-height: 32px; padding: 0; border: 0 }
@@ -34,9 +34,9 @@ header { margin-bottom: 20px; gap: 8px }
 svg { height: 17px; width: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 .logo { color: var(--brand); width: 25px; height: 25px }
 h1 { margin-right: auto; font-size: 1.32rem; line-height: 1.2; letter-spacing: -.025em; font-weight: 650 }
-h2, legend, summary, strong, #import > label { font-size: 1rem; font-weight: 600 }
-button, select, input, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; min-width: 0 }
-select, button, summary, .skill, .modes label { cursor: pointer; transition: background .16s ease-out }
+h2, legend, strong, #import > label { font-size: 1rem; font-weight: 600 }
+button, select, input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; min-width: 0 }
+select, button, .skill, .modes label { cursor: pointer; transition: background .16s ease-out }
 button { min-height: 36px; justify-content: center; gap: 4px; white-space: nowrap; font-size: .94rem; font-weight: 600 }
 select { font-size: .92rem; padding: 6px 8px }
 button:disabled, select:disabled { opacity: .56; cursor: default }
@@ -46,14 +46,14 @@ button:not(:disabled):hover, .skill:hover, select:not(:disabled):hover { backgro
 button:active:not(:disabled) { transform: translateY(1px) }
 .link { background: transparent; color: var(--brand); border: 0; padding-inline: 6px }
 :focus-visible, .modes label:has(:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px }
-.modes { display: grid; grid-template-columns: .74fr 1.12fr 1.14fr; border-radius: 10px; background: var(--soft); margin: 10px 0 8px; padding: 3px; gap: 3px }
+.modes { display: grid; grid-template-columns: 1fr 1fr; border-radius: 10px; background: var(--soft); margin: 10px 0 8px; padding: 3px; gap: 3px }
 .modes label { position: relative; display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; min-height: 34px; font-size: .94rem; font-weight: 550; color: var(--muted) }
 .modes label:hover { color: var(--ink) }
 .modes label:has(:checked) { background: var(--bg); color: var(--ink); border-color: var(--line) }
 .modes input { position: absolute; width: 1px; height: 1px; opacity: 0 }
 p, small, #loading, #status { font-size: .915rem; color: var(--muted); line-height: 1.45 }
 .heading { margin: 20px 0 3px }
-#skills { border-block: 1px solid var(--line) }
+#skills { border-top: 1px solid var(--line) }
 .skill { padding: 13px 6px; gap: 12px; overflow-wrap: anywhere }
 .skill + .skill { border-top: 1px solid var(--line) }
 .skill span { flex: 1 }
@@ -61,18 +61,12 @@ small { display: block; margin-top: 2px }
 .skill input { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--fill); margin: 0; cursor: pointer }
 .skill:has(:checked) strong { color: var(--brand) }
 .skill em { margin-left: 8px; color: var(--muted); font-style: normal; font-size: .84rem }
-#import, #result:not(:empty) { padding: 14px; margin-block: 8px 14px; background: var(--soft); border-radius: 10px }
+#import { padding: 14px; margin-block: 8px 14px; background: var(--soft); border-radius: 10px }
 #url { flex: 1; width: 100% }
 #import .row { margin-block: 8px }
 #inspection, #status:not(:empty), #reload, #import-status:not(:empty) { margin-top: 12px }
-pre, output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; font: inherit }
+pre { display: block; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; font: inherit }
 pre { font-size: .91rem; padding: 10px; background: var(--bg); border-radius: 6px }
-summary { color: var(--ink); min-height: 48px; list-style: none; gap: 6px }
-summary::-webkit-details-marker { display: none }
-summary:hover { color: var(--brand) }
-summary svg { transition: transform .18s ease-out }
-details[open] summary svg { transform: rotate(90deg) }
-textarea { display: block; width: 100%; resize: vertical; margin: 0 0 8px }
 ::placeholder { color: var(--muted) }
 footer { position: sticky; bottom: -16px; background: var(--bg); padding: 10px 0 16px; border-top: 1px solid var(--line) }
 footer .link { color: var(--muted) }

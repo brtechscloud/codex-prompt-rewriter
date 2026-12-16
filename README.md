@@ -21,10 +21,10 @@ codex plugin add prompt-rewriter@brtechscloud
 
 1. Open a new local chat in Codex Desktop. In **Settings → Hooks**, review and trust **Prompt Rewriter** for `UserPromptSubmit`. The CLI equivalent is `/hooks`.
 2. Send `:pr` to open the native side panel. You can also ask Codex to open Prompt Rewriter settings. Use the Codex panel controls to hide and reopen the tab.
-3. Choose **This chat** or **Defaults**, select **Show & run**, check one or more prompting skills and click **Save settings**.
+3. Choose **This chat** or **Defaults**, select **On**, check one or more prompting skills and click **Save settings**.
 4. Send an ordinary message. The plugin asks Codex to show the rewrite first and then continue automatically.
 
-Rewriting starts **off**. A chat with saved settings keeps its selection until you choose **Use defaults**. Use **Try a prompt** to preview a combination before saving it.
+Rewriting starts **off**. A chat with saved settings keeps its selection until you choose **Use defaults**.
 
 Prompt Rewriter requests the [Codex fullscreen MCP App display mode](https://github.com/openai/codex/pull/48764) and hides its form in inline mode. Codex controls tab placement and may keep a small tool-call entry in the conversation. If a client leaves the app collapsed, use its expand icon.
 
@@ -45,8 +45,6 @@ The two bundled skills, **Prompt Refiner** and **Coding Brief**, are examples. Y
 | `:pr` | Open the panel for this chat |
 | `:pr on` | Show the rewrite and proceed |
 | `:pr off` | Stop rewriting and retain the selection |
-| `:pr review` | Preview each rewrite and stop before the main task |
-| `:pr preview TEXT` | Preview one message |
 | `:pr raw TEXT` | Skip rewriting for one message |
 | `:pr list` | Show available skills and current selection |
 | `:pr use prompt-refiner coding-brief` | Replace the selection in the given order |
@@ -61,7 +59,7 @@ The [Codex submission hook](https://learn.chatgpt.com/docs/hooks#userpromptsubmi
 - Each rewrite uses one additional [ephemeral Codex CLI request](https://learn.chatgpt.com/docs/non-interactive-mode) with your existing login. Expect extra latency and usage. The child runs read-only in a temporary working directory with hooks, plugins, shell tools, apps and web search disabled.
 - The plugin passes the message text and selected skill instructions to the rewrite call. It does not read the conversation transcript, include attachments or maintain a prompt history. The main Codex chat still has its normal context and storage behavior.
 - Settings live under `PLUGIN_DATA`. Imports live in `PLUGIN_DATA/skills/<name>/SKILL.md`. The plugin uses an MCP server over standard input and output and an embedded [MCP Apps](https://developers.openai.com/plugins/build/chatgpt-ui) panel. It opens no listening port.
-- The engine accepts 16 KiB of input text, 96 KiB of combined skill data and 16 KiB of output. It times out after 35 seconds. If rewriting fails in **Show & run**, Codex continues with the original and a warning. A preview failure stops the request.
+- The engine accepts 16 KiB of input text, 96 KiB of combined skill data and 16 KiB of output. It times out after 35 seconds. If rewriting fails in **On**, Codex continues with the original and a warning.
 
 ## Troubleshooting
 

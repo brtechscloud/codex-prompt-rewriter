@@ -22,11 +22,10 @@
     <div id="loading" role="status">Loading settings…</div>
     <section id="editor" hidden>
       <fieldset id="mode">
-        <legend>When you send a prompt</legend>
+        <legend>Rewrite prompts</legend>
         <div class="modes">
           <label><input type="radio" name="mode" value="off">Off</label>
-          <label><input type="radio" name="mode" value="auto">Show &amp; run</label>
-          <label><input type="radio" name="mode" value="preview">Preview only</label>
+          <label><input type="radio" name="mode" value="auto">On</label>
         </div>
         <p id="hint"></p>
       </fieldset>
@@ -51,15 +50,6 @@
         <p id="import-status" role="status"></p>
       </form>
       <div id="skills" role="group" aria-label="Installed prompting skills"></div>
-      <details id="trial">
-        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Try a prompt</summary>
-        <textarea rows="3" id="prompt" aria-label="Test prompt" placeholder="Paste a rough idea to try these skills…"></textarea>
-        <div class="row">
-          <p>Uses one Codex request. Your task won’t run.</p>
-          <button id="preview" disabled>Preview</button>
-        </div>
-        <output id="result" aria-live="polite"></output>
-      </details>
       <footer>
         <button class="link" id="reset">Use defaults</button>
         <button class="primary" id="save" disabled>Save settings</button>

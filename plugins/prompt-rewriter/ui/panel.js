@@ -48,7 +48,6 @@ function saved() {
 const hints = {
   off: 'Codex receives your message as written. Your skill selection is kept.',
   auto: 'Show the rewrite in chat, then continue with the task automatically.',
-  preview: 'Show the rewrite and stop. To run an edited prompt, start it with :pr raw.',
 };
 
 function update() {
@@ -59,7 +58,6 @@ function update() {
   $('hint').classList.toggle('error', draft.mode !== 'off' && !usable);
   $('scope').disabled = busy || state.scope === 'global' || changed || $('editor').hidden;
   $('toggle').disabled = busy;
-  $('preview').disabled = busy || !usable || !$('prompt').value.trim();
   $('save').disabled = busy || !changed || (!usable && draft.mode !== 'off');
   $('reset').disabled = busy || (saved().inherited && !changed);
   $('reset').textContent = scope() === 'global' ? 'Reset defaults' : 'Use defaults';
@@ -91,7 +89,6 @@ function renderSkills() {
       if (check.checked) draft.skills.push(skill.name);
       else draft.skills = draft.skills.filter(s => s !== skill.name);
       status('');
-      $('result').textContent = '';
       update();
     });
     label.append(check, text);
@@ -103,7 +100,6 @@ function render() {
   draft = structuredClone(saved());
   for (const input of document.querySelectorAll('input[name=mode]')) input.checked = input.value === draft.mode;
   renderSkills();
-  $('result').textContent = '';
   $('loading').hidden = true;
   $('editor').hidden = false;
   status('');
@@ -151,12 +147,6 @@ $('mode').onchange = e => { draft.mode = e.target.value; status(''); update(); }
 $('save').onclick = () => saveSettings(false);
 $('reset').onclick = () => saveSettings(true);
 $('reload').onclick = () => load(state?.scope);
-$('prompt').oninput = () => { $('result').textContent = ''; update(); };
-$('preview').onclick = () => operation(async () => {
-  $('result').textContent = 'Rewriting with Codex…';
-  const data = await call('preview_prompt', { prompt: $('prompt').value, skills: draft.skills });
-  $('result').textContent = data.text;
-}, 'result');
 
 function toggleImport(open) {
   $('import').hidden = !open;
@@ -217,7 +207,7 @@ if (parent !== window) {
     } else if (!msg.method) pending.get(msg.id)?.(msg);
   });
   rpc('ui/initialize', {
-    appInfo: { name: 'prompt-rewriter', version: '0.2.1' },
+    appInfo: { name: 'prompt-rewriter', version: '0.3.0' },
     appCapabilities: {}, protocolVersion: '2026-01-26',
   }).then(host => {
     notify('ui/notifications/initialized', {});
