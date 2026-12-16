@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": { "rewrite": { "type": "string" } },
+  "required": ["rewrite"],
+  "additionalProperties": false
+}
