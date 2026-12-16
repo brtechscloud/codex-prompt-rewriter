@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Rewriter</title>
+  <style>/* styles */</style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M3 11h6M3 16h3M20 20H9l1-4L19 7a2.1 2.1 0 0 1 3 3l-9 9-4 1M17 9l3 3"/></svg>
+      <h1>Prompt Rewriter</h1>
+      <select id="scope" aria-label="Settings scope" disabled>
+        <option value="chat">This chat</option>
+        <option value="global">Defaults</option>
+      </select>
+    </header>
+    <div id="loading" role="status">Loading settings…</div>
+    <section id="editor" hidden>
+      <fieldset id="mode">
+        <legend>When you send a prompt</legend>
+        <div class="modes">
+          <label><input type="radio" name="mode" value="off">Off</label>
+          <label><input type="radio" name="mode" value="auto">Show &amp; run</label>
+          <label><input type="radio" name="mode" value="preview">Preview only</label>
+        </div>
+        <p id="hint"></p>
+      </fieldset>
+      <div class="heading">
+        <h2>Prompting skills</h2>
+        <button id="add" class="link" aria-controls="import" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>GitHub link
+        </button>
+      </div>
+      <form id="import" hidden>
+        <label for="url">Link to a public skill on GitHub</label>
+        <div class="row">
+          <input type="url" required id="url" placeholder="https://github.com/owner/repo/…" autocomplete="off" spellcheck="false">
+          <button id="inspect">Review</button>
+        </div>
+        <p>Only SKILL.md is copied to Prompt Rewriter. No scripts or global Codex skills are installed.</p>
+        <div id="inspection" hidden>
+          <strong id="skill-name"></strong>
+          <pre id="instructions" tabindex="0"></pre>
+          <button type="button" class="primary" id="install">Install skill</button>
+        </div>
+        <p id="import-status" role="status"></p>
+      </form>
+      <div id="skills" role="group" aria-label="Installed prompting skills"></div>
+      <details id="trial">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Try a prompt</summary>
+        <textarea rows="3" id="prompt" aria-label="Test prompt" placeholder="Paste a rough idea to try these skills…"></textarea>
+        <div class="row">
+          <p>Uses one Codex request. Your task won’t run.</p>
+          <button id="preview" disabled>Preview</button>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </details>
+      <footer>
+        <button class="link" id="reset">Use defaults</button>
+        <button class="primary" id="save" disabled>Save settings</button>
+      </footer>
+    </section>
+    <div id="status" role="status"></div>
+    <button id="reload" hidden>Reload settings</button>
+  </main>
+  <script>/* behavior */</script>
+</body>
+</html>

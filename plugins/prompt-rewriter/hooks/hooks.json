@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/src/hook.mjs\"",
+            "commandWindows": "node \"$env:PLUGIN_ROOT/src/hook.mjs\"",
+            "timeout": 50,
+            "additionalContextLimit": 9000,
+            "statusMessage": "Prompt Rewriter"
+          }
+        ]
+      }
+    ]
+  }
+}

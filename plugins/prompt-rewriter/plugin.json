@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-rewriter",
+  "version": "0.1.0",
+  "description": "Rewrite rough requests before Codex responds using selectable prompting skills.",
+  "repository": "https://github.com/brtechscloud/codex-prompt-rewriter",
+  "author": { "name": "brtechscloud" },
+  "extensions": {
+    "com.openai": {
+      "requiresLocalExecutor": true,
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Prompt Rewriter",
+        "shortDescription": "Combine prompting skills and see the rewrite in chat.",
+        "longDescription": "Import a prompting skill from GitHub, choose which skills to use and test a rewrite inside Codex.",
+        "developerName": "brtechscloud",
+        "category": "Productivity",
+        "brandColor": "#087266",
+        "defaultPrompt": ["Open the Prompt Rewriter settings panel in this chat."]
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import test from 'node:test';
-import { cliEnvironment, rewrite } from '../src/engine.mjs';
+import { cliEnvironment, rewrite } from '../plugins/prompt-rewriter/src/engine.mjs';
 
 // Limit PATH to the fixture. Even a failed lookup must not reach a real account.
 function fixture(t, body) {
@@ -78,7 +78,7 @@ test('recursion, invalid input and missing CLI are rejected before invoking Code
   await assert.rejects(rewrite(' ', []), /nonempty/);
   await assert.rejects(rewrite('ă'.repeat(8193), []), /16 KiB/);
   await assert.rejects(rewrite('test', [null]), /Invalid rewrite skill/);
-  await assert.rejects(rewrite('test', [{ name: 'big', rules: 'a'.repeat(32768) }]), /32 KiB/);
+  await assert.rejects(rewrite('test', [{ name: 'big', rules: 'a'.repeat(98304) }]), /96 KiB/);
   process.env.CODEX_PROMPT_REWRITER_MODEL = '--other-option';
   await assert.rejects(rewrite('test', []), /Invalid rewrite model/);
   delete process.env.CODEX_PROMPT_REWRITER_MODEL;

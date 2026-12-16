@@ -109,8 +109,8 @@ export async function rewrite(prompt, skills) {
     throw new Error('Invalid rewrite skill.');
   }
   const selected = skills.map(({ name, rules }) => ({ name, rules }));
-  if (Buffer.byteLength(JSON.stringify(selected)) > 32 * 1024) {
-    throw new Error('Selected rewrite skills exceed 32 KiB.');
+  if (Buffer.byteLength(JSON.stringify(selected)) > 96 * 1024) {
+    throw new Error('Selected rewrite skills exceed 96 KiB.');
   }
   const model = process.env.CODEX_PROMPT_REWRITER_MODEL;
   if (model && !/^[a-z0-9][a-z0-9._:/-]{0,127}$/i.test(model)) throw new Error('Invalid rewrite model.');
