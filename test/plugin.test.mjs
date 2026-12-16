@@ -126,6 +126,7 @@ test('the stdio plugin serves a self-contained MCP panel and exposes changes thr
   const responses = child.stdout.trim().split('\n').map(l => JSON.parse(l)).sort((a, b) => a.id - b.id);
   const tools = responses[1].result.tools;
   assert.equal(tools.find(t => t.name === 'open_prompt_rewriter')._meta.ui.resourceUri, resource.uri);
+  assert.equal(tools.find(t => t.name === 'open_prompt_rewriter')._meta['openai/ui'].preferredModelDisplayMode, 'fullscreen');
   assert.deepEqual(tools.find(t => t.name === 'install_skill')._meta.ui.visibility, ['app']);
   const html = responses[2].result.contents[0];
   assert.equal(html.mimeType, 'text/html;profile=mcp-app');

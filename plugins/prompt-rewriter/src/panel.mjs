@@ -4,7 +4,7 @@ import { inspectSkill, installSkill } from './github.mjs';
 import { modes, save, selectSkills, snapshot } from './settings.mjs';
 
 export const resource = {
-  uri: 'ui://prompt-rewriter/settings-v1.html',
+  uri: 'ui://prompt-rewriter/settings-v2.html',
   name: 'Prompt Rewriter settings',
   mimeType: 'text/html;profile=mcp-app',
 };
@@ -33,11 +33,15 @@ export const tools = [
   })),
   {
     name: 'open_prompt_rewriter',
-    title: 'Open Prompt Rewriter',
-    description: 'Show the interactive Prompt Rewriter settings only when the user asks to configure it or sends :pr. Use the scope supplied by its hook, or omit it to view global defaults.',
+    title: 'Prompt Rewriter',
+    description: 'Open Prompt Rewriter in the native Codex side panel only when the user asks for it or sends :pr. Use the scope supplied by its hook, or omit it to view global defaults.',
     inputSchema: schema({ scope }, []),
     annotations: { ...hints, readOnlyHint: true },
-    _meta: { ui: { resourceUri: resource.uri }, 'openai/outputTemplate': resource.uri },
+    _meta: {
+      ui: { resourceUri: resource.uri },
+      'openai/ui': { preferredModelDisplayMode: 'fullscreen' },
+      'openai/outputTemplate': resource.uri,
+    },
   },
   {
     name: 'save_prompt_settings',

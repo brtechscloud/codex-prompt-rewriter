@@ -187,8 +187,12 @@ async function load(key) {
   try { initialize(await call('open_prompt_rewriter', { scope: key })); }
   catch (error) { $('loading').hidden = true; status(error.message, true); }
 }
-function theme(value) {
-  if (value === 'dark' || value === 'light') document.documentElement.dataset.theme = value;
+function hostChanged({ theme, displayMode } = {}) {
+  if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+  if (!displayMode) return;
+  // The host owns the side tab and its close/reopen controls. Avoid a second form in chat.
+  $('panel').hidden = displayMode === 'inline';
+  notify('ui/notifications/size-changed', $('panel').hidden ? { height: 1 } : { width: 520, height: 560 });
 }
 if (parent !== window) {
   window.addEventListener('message', event => {
@@ -197,18 +201,17 @@ if (parent !== window) {
     if (msg.method === 'ui/notifications/tool-result' && msg.params?.structuredContent?.current && !state) {
       initialize(msg.params.structuredContent);
     } else if (msg.method === 'ui/notifications/host-context-changed') {
-      theme(msg.params.theme);
+      hostChanged(msg.params);
     } else if (msg.method === 'ui/resource-teardown') {
       parent.postMessage({ jsonrpc: '2.0', id: msg.id, result: {} }, '*');
     } else if (!msg.method) pending.get(msg.id)?.(msg);
   });
   rpc('ui/initialize', {
-    appInfo: { name: 'prompt-rewriter', version: '0.1.1' },
+    appInfo: { name: 'prompt-rewriter', version: '0.2.0' },
     appCapabilities: {}, protocolVersion: '2026-01-26',
   }).then(host => {
-    theme(host.hostContext?.theme);
     notify('ui/notifications/initialized', {});
-    notify('ui/notifications/size-changed', { width: 520, height: 560 });
+    hostChanged({ displayMode: 'fullscreen', ...host.hostContext });
     setTimeout(() => { if (!state) load(); }, 4000);
   }).catch(error => status(error.message, true));
 } else status('Open Prompt Rewriter inside Codex.', true);

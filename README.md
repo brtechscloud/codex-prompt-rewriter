@@ -20,11 +20,13 @@ codex plugin add prompt-rewriter@brtechscloud
 ```
 
 1. Open a new local chat in Codex Desktop. In **Settings → Hooks**, review and trust **Prompt Rewriter** for `UserPromptSubmit`. The CLI equivalent is `/hooks`.
-2. Send `:pr` in the chat to open the settings panel. You can also ask Codex to open Prompt Rewriter settings.
+2. Send `:pr` to open the native side panel. You can also ask Codex to open Prompt Rewriter settings. Use the Codex panel controls to hide and reopen the tab.
 3. Choose **This chat** or **Defaults**, select **Show & run**, check one or more prompting skills and click **Save settings**.
 4. Send an ordinary message. The plugin asks Codex to show the rewrite first and then continue automatically.
 
 Rewriting starts **off**. A chat with saved settings keeps its selection until you choose **Use defaults**. Use **Try a prompt** to preview a combination before saving it.
+
+Prompt Rewriter requests the [Codex fullscreen MCP App display mode](https://github.com/openai/codex/pull/48764) and hides its form in inline mode. Codex controls tab placement and may keep a small tool-call entry in the conversation. If a client leaves the app collapsed, use its expand icon.
 
 ## Import a GitHub skill
 

@@ -39,6 +39,11 @@ test('panel initializes in the chat scope and saves only fields declared by the 
   await receive({ id: sent[0].id, result: {} });
   assert.equal(sent[1].method, 'ui/notifications/initialized');
   assert.deepEqual(sent[2].params, { width: 520, height: 560 });
+  const display = displayMode => receive({ method: 'ui/notifications/host-context-changed', params: { displayMode } });
+  await display('inline');
+  assert.equal(get('panel').hidden, true);
+  await display('fullscreen');
+  assert.equal(get('panel').hidden, false);
   await receive({ method: 'ui/notifications/tool-result', params: { structuredContent: initial } });
   assert.equal(get('scope').value, 'chat');
   assert.equal(get('save').disabled, true);

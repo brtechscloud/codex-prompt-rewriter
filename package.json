@@ -1,6 +1,6 @@
 {
   "name": "codex-prompt-rewriter",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Rewrite prompts before Codex answers, with composable skills and per-chat controls.",
   "repository": "github:brtechscloud/codex-prompt-rewriter",
   "private": true,

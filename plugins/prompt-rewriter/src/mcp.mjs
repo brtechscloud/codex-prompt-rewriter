@@ -1,5 +1,13 @@
 import { createInterface } from 'node:readline';
+import { mkdirSync } from 'node:fs';
 import { callTool, html, publicError, resource, tools } from './panel.mjs';
+
+// Do not lock the versioned plugin directory during a Windows marketplace update.
+if (process.platform === 'win32' && process.env.PLUGIN_DATA) {
+  mkdirSync(process.env.PLUGIN_DATA, { recursive: true });
+  process.chdir(process.env.PLUGIN_DATA);
+}
+const panelHtml = html();
 
 function reply(id, body) {
   process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, ...body }) + '\n');
@@ -14,7 +22,7 @@ async function respond({ id, method, params = {} }) {
         protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(params.protocolVersion)
           ? params.protocolVersion : '2025-11-25',
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: 'prompt-rewriter', version: '0.1.1' },
+        serverInfo: { name: 'prompt-rewriter', version: '0.2.0' },
       };
       break;
     case 'ping': result = {}; break;
@@ -23,9 +31,10 @@ async function respond({ id, method, params = {} }) {
     case 'resources/templates/list': result = { resourceTemplates: [] }; break;
     case 'resources/read':
       if (params.uri !== resource.uri) return reply(id, { error: { code: -32002, message: 'Unknown resource.' } });
-      result = { contents: [{ ...resource, text: html(), _meta: { ui: {
-        prefersBorder: true, csp: { connectDomains: [], resourceDomains: [] },
-      } } }] };
+      result = { contents: [{ ...resource, text: panelHtml, _meta: {
+        ui: { prefersBorder: false, csp: { connectDomains: [], resourceDomains: [] } },
+        'openai/ui': { preferredModelDisplayMode: 'fullscreen' },
+      } }] };
       break;
     case 'tools/call':
       try {
